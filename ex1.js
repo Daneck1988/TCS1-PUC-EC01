@@ -1,5 +1,21 @@
 //document.querySelector('#formulario input[name="Curso"]:checked').value 
 let elementos = []
+function Aluno(nome, idade, curso, notaFinal){
+	this.nome = nome
+	this.idade = idade
+	this.curso = curso
+	this.notaFinal = notaFinal
+
+	this.isAprovado = function(){
+		if(this.notaFinal >= 7) return true
+		return false
+	}
+
+	this.toString = function(){
+		return `Nome: ${this.nome}, Idade: ${this.idade}, Curso: ${this.curso}, Nota: ${this.notaFinal}`
+	}
+}
+
 let tabela = document.getElementById("tabelaAlunos")
 
 let formNome = document.getElementById("nome")
@@ -26,19 +42,19 @@ function redesenharTabela(){
 		tabelaLinhaDelete.addEventListener("click", () => {deletarElemento(i)})
 
 		let tabelaLinhaNome = document.createElement("td")
-		tabelaLinhaNome.innerHTML = elementos[i][0]
+		tabelaLinhaNome.innerHTML = elementos[i].nome
 
 		let tabelaLinhaIdade = document.createElement("td")
-		tabelaLinhaIdade.innerHTML = elementos[i][1]
+		tabelaLinhaIdade.innerHTML = elementos[i].idade
 
 		let tabelaLinhaCurso = document.createElement("td")
-		if     (elementos[i][2] == "js")  {tabelaLinhaCurso.innerHTML = "JavasCript"}
-		else if(elementos[i][2] == "py")  {tabelaLinhaCurso.innerHTML = "Python"}
-		else if(elementos[i][2] == "java"){tabelaLinhaCurso.innerHTML = "Java"}
+		if     (elementos[i].curso == "js")  {tabelaLinhaCurso.innerHTML = "JavasCript"}
+		else if(elementos[i].curso == "py")  {tabelaLinhaCurso.innerHTML = "Python"}
+		else if(elementos[i].curso == "java"){tabelaLinhaCurso.innerHTML = "Java"}
 		else                              {tabelaLinhaCurso.innerHTML = "Não Selecinado"}
 
 		let tabelaLinhaNota = document.createElement("td")
-		tabelaLinhaNota.innerHTML = elementos[i][3]
+		tabelaLinhaNota.innerHTML = elementos[i].notaFinal
 
 		tabelaLinhaBotoes.appendChild(tabelaLinhaEdit)
 		tabelaLinhaBotoes.appendChild(tabelaLinhaDelete)
@@ -62,16 +78,16 @@ function adicionarElemento(){
 	let curso = document.getElementById("formulario").elements.Curso.value
 	let nota = formNota.value
 
-	elementos.push([nome, idade, curso, nota])
+	elementos.push(new Aluno(nome, idade, curso, nota))
 
 	redesenharTabela()
 }
 
 function editarElemento(index){
-	elementos[index][0] = formNome.value
-	elementos[index][1] = formIdade.value
-	elementos[index][2] = document.getElementById("formulario").elements.Curso.value
-	elementos[index][3] = formNota.value
+	elementos[index].nome = formNome.value
+	elementos[index].idade = formIdade.value
+	elementos[index].curso = document.getElementById("formulario").elements.Curso.value
+	elementos[index].notaFinal = formNota.value
 	redesenharTabela()
 }
 
