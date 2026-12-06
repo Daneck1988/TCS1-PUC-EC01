@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Exercício 1</title>
+</head>
+<body>
+	<form id="formulario">
+		<label for="nome">Nome: </label>
+		<input type="text" name="Nome" id="nome"/>
+		<br/>
+
+		<label for="idade">Idade: </label>
+		<input type="number" name="Idade" id="idade"/>
+		<br/>
+
+		<label for="js">JavaScript</label>
+		<input type="radio" name="Curso" id="js" value="js"/>
+		<br/>
+
+		<label for="py">Python</label>
+		<input type="radio" name="Curso" id="py" value="py"/>
+		<br/>
+
+		<label for="java">Java</label>
+		<input type="radio" name="Curso" id="java" value="java"/>
+		<br/>
+
+		<label for="nota">Nota:</label>
+		<input type="number" name="Nota" id="nota"/>
+		<br>
+
+		<button id="btnCadastrar" type="button" onclick="adicionarElemento()">Cadastrar</button>
+	</form>
+
+	<table id="tabelaAlunos">
+	</table>
+
+	<script type="text/JavaScript" src="ex1.js"></script>
+</body>
+</html>
