@@ -22,6 +22,7 @@ let formNome = document.getElementById("nome")
 let formIdade = document.getElementById("idade")
 let formNota = document.getElementById("nota")
 let formTabela = document.getElementById("tabelaAlunos")
+let formCadastrar = document.getElementById("btnCadastrar")
 
 function redesenharTabela(){
 	let tabelaContent = document.createElement("tbody")
@@ -36,10 +37,10 @@ function redesenharTabela(){
 		let tabelaLinhaBotoes = document.createElement("td")
 		let tabelaLinhaEdit = document.createElement("button")
 		tabelaLinhaEdit.textContent = "Editar"
-		tabelaLinhaEdit.addEventListener("click", () => {editarElemento(i)})
+		tabelaLinhaEdit.addEventListener("click", () => editarElemento(i))
 		let tabelaLinhaDelete = document.createElement("button")
 		tabelaLinhaDelete.textContent = "Deletar"
-		tabelaLinhaDelete.addEventListener("click", () => {deletarElemento(i)})
+		tabelaLinhaDelete.addEventListener("click", () => deletarElemento(i))
 
 		let tabelaLinhaNome = document.createElement("td")
 		tabelaLinhaNome.innerHTML = elementos[i].nome
@@ -72,29 +73,35 @@ function redesenharTabela(){
 	tabela.appendChild(tabelaContent)
 }
 
-function adicionarElemento(){
+adicionarElemento = () =>{
 	let nome = formNome.value
 	let idade = formIdade.value
 	let curso = document.getElementById("formulario").elements.Curso.value
 	let nota = formNota.value
 
 	elementos.push(new Aluno(nome, idade, curso, nota))
+	console.log(`Novo aluno salvo: ${elementos[elementos.length-1]}`)
 
 	redesenharTabela()
 }
 
-function editarElemento(index){
-	elementos[index].nome = formNome.value
-	elementos[index].idade = formIdade.value
-	elementos[index].curso = document.getElementById("formulario").elements.Curso.value
-	elementos[index].notaFinal = formNota.value
+editarElemento = (index) =>{
+	antigo = elementos[index]
+	let nome = formNome.value
+	let idade = formIdade.value
+	let curso = document.getElementById("formulario").elements.Curso.value
+	let notaFinal = formNota.value
+	elementos[index] = new Aluno(nome, idade, curso, notaFinal)
+	console.log(`Editando entrada na tabela.\nAntigo: ${antigo.toString()}\nNovo: ${elementos[index].toString()}`)
 	redesenharTabela()
 }
 
-function deletarElemento(index){
-	elementos.splice(index, 1)
+deletarElemento = (index) =>{
+	let deletado = elementos.splice(index, 1)
+	console.log(`Aviso: deletando esta entrada da tabela:\n${deletado[0].toString()}`)
 	redesenharTabela()
 }
 
 // Autorun
+formCadastrar.addEventListener("click", () => adicionarElemento())
 redesenharTabela()
