@@ -4,49 +4,53 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Exercício 1</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
 </head>
 <body>
+<div class="container">
 	<form id="formulario">
-		<label for="nome">Nome: </label>
-		<input type="text" name="Nome" id="nome"/>
+		<label for="nome" class="form-label">Nome: </label>
+		<input type="text" name="Nome" id="nome" class="form-control" required/>
 		<br/>
 
-		<label for="idade">Idade: </label>
-		<input type="number" name="Idade" id="idade"/>
+		<label for="idade" class="form-label">Idade: </label>
+		<input type="number" name="Idade" id="idade" class="form-control" required/>
 		<br/>
 
-		<label for="js">JavaScript</label>
-		<input type="radio" name="Curso" id="js" value="js"/>
+		<label for="js" class="form-label">JavaScript</label>
+		<input type="radio" name="Curso" id="js" value="js" class="radio"/>
 		<br/>
 
-		<label for="py">Python</label>
-		<input type="radio" name="Curso" id="py" value="py"/>
+		<label for="py" class="form-label">Python</label>
+		<input type="radio" name="Curso" id="py" value="py" class="radio"/>
 		<br/>
 
-		<label for="java">Java</label>
-		<input type="radio" name="Curso" id="java" value="java"/>
+		<label for="java" class="form-label">Java</label>
+		<input type="radio" name="Curso" id="java" value="java" class="radio"/>
 		<br/>
 
-		<label for="nota">Nota:</label>
-		<input type="number" name="Nota" id="nota"/>
+		<label for="nota" class="form-label">Nota:</label>
+		<input type="number" name="Nota" id="nota" class="form-control" required/>
 		<br>
 
-		<button id="btnCadastrar" type="button">Cadastrar</button>
+		<button id="btnCadastrar" type="submit" class="btn-solid theme-primary">Cadastrar</button>
 	</form>
 
-	<table id="tabelaAlunos">
+	<table id="tabelaAlunos" class="table">
 	</table>
 
 	<p>Relatórios rápidos</p>
 
-	<button id="btnAprovados" type="button">Listar aprovados</button>
-	<button id="btnMedias" type="button">Calcular média das notas</button>
-	<button id="btnIdades" type="button">Calcular média das idades</button>
-	<button id="btnAlfabetico" type="button">Listar nomes em ordem alfabética</button>
-	<button id="btnPorCurso" type="button">Mostrar alunos por curso</button>
+	<button id="btnAprovados" type="button" class="btn-outline theme-primary">Listar aprovados</button>
+	<button id="btnMedias" type="button" class="btn-outline theme-success">Calcular média das notas</button>
+	<button id="btnIdades" type="button" class="btn-outline theme-danger">Calcular média das idades</button>
+	<button id="btnAlfabetico" type="button" class="btn-outline theme-warning">Listar nomes em ordem alfabética</button>
+	<button id="btnPorCurso" type="button" class="btn-outline theme-accent">Mostrar alunos por curso</button>
 
 	<p id="progOutput"></p>
 
 	<script type="text/JavaScript" src="ex1.js"></script>
+	<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+</div>
 </body>
 </html>

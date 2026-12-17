@@ -1,5 +1,6 @@
 //document.querySelector('#formulario input[name="Curso"]:checked').value 
 let elementos = []
+// Todos os valores são strings
 function Aluno(nome, idade, curso, notaFinal){
 	this.nome = nome
 	this.idade = idade
@@ -13,6 +14,16 @@ function Aluno(nome, idade, curso, notaFinal){
 
 	this.toString = function(){
 		return `Nome: ${this.nome}, Idade: ${this.idade}, Curso: ${this.curso}, Nota: ${this.notaFinal}`
+	}
+}
+
+function getArrayFromLocalStorage(){
+	elementos = []
+	for(let nome in localStorage){
+		if(localStorage.hasOwnProperty(nome)){
+			propriedades = localStorage.getItem(nome).split(";")
+			elementos.push(new Aluno(nome, propriedades[0], propriedades[1], propriedades[2]))
+		}
 	}
 }
 
@@ -41,6 +52,7 @@ function redesenharTabela(){
 		let tabelaLinhaDelete = document.createElement("button")
 		tabelaLinhaDelete.textContent = "Deletar"
 		tabelaLinhaDelete.addEventListener("click", () => deletarElemento(i))
+		tabelaLinhaDelete.style["margin-left"] = "10px"
 
 		let tabelaLinhaNome = document.createElement("td")
 		tabelaLinhaNome.innerHTML = elementos[i].nome
@@ -52,7 +64,7 @@ function redesenharTabela(){
 		if     (elementos[i].curso == "js")  {tabelaLinhaCurso.innerHTML = "JavasCript"}
 		else if(elementos[i].curso == "py")  {tabelaLinhaCurso.innerHTML = "Python"}
 		else if(elementos[i].curso == "java"){tabelaLinhaCurso.innerHTML = "Java"}
-		else                              {tabelaLinhaCurso.innerHTML = "Não Selecinado"}
+		else                                 {tabelaLinhaCurso.innerHTML = "Não Selecinado"}
 
 		let tabelaLinhaNota = document.createElement("td")
 		tabelaLinhaNota.innerHTML = elementos[i].notaFinal
@@ -77,12 +89,41 @@ function redesenharTabela(){
  *  MANIPULAÇÃO DA TABELA   *
  ****************************/
 
+// Retorna true se o elemento é válido
+function validarElemento(nome, idade, curso, nota){
+	if(nome != "" && localStorage.getItem(nome) !== null){
+		alert("Nome já existe na tabela!")
+		return false
+	}
+	if(nome.includes(";")){
+		alert("Nome não pode conter ';'!")
+		return false
+	}
+	if(isNaN(idade)){
+		alert("Idade inválida, deve ser um número!")
+		return false
+	}
+	// Curso não é editável manualmente
+	if(isNaN(nota)){
+		alert("Nota inválida, deve ser um número!")
+		return false
+	}
+	if(nota < 0 || nota > 10){
+		alert("Nota inválida, deve estar entre 0 e 10 incluso!")
+		return false
+	}
+	return true
+}
+
 adicionarElemento = () =>{
 	let nome = formNome.value
 	let idade = formIdade.value
 	let curso = document.getElementById("formulario").elements.Curso.value
 	let nota = formNota.value
 
+	if(nome == "" || idade == "" || notaFinal == "") return
+	if(!validarElemento(nome, idade, curso, nota)) return
+	localStorage.setItem(nome, `${idade};${curso};${nota}`)
 	elementos.push(new Aluno(nome, idade, curso, nota))
 	console.log(`Novo aluno salvo: ${elementos[elementos.length-1]}`)
 
@@ -95,6 +136,11 @@ editarElemento = (index) =>{
 	let idade = formIdade.value
 	let curso = document.getElementById("formulario").elements.Curso.value
 	let notaFinal = formNota.value
+
+	if(nome == "" || idade == "" || notaFinal == "") return
+	if(!validarElemento("", idade, curso, notaFinal)) return
+	localStorage.removeItem(antigo.nome)
+	localStorage.setItem(nome, `${idade};${curso};${notaFinal}`)
 	elementos[index] = new Aluno(nome, idade, curso, notaFinal)
 	console.log(`Editando entrada na tabela.\nAntigo: ${antigo.toString()}\nNovo: ${elementos[index].toString()}`)
 	redesenharTabela()
@@ -102,6 +148,7 @@ editarElemento = (index) =>{
 
 deletarElemento = (index) =>{
 	let deletado = elementos.splice(index, 1)
+	localStorage.removeItem(deletado[0].nome)
 	console.log(`Aviso: deletando esta entrada da tabela:\n${deletado[0].toString()}`)
 	redesenharTabela()
 }
@@ -127,14 +174,14 @@ function listarAprovados(){
 
 function calcularMedia(){
 	acumulador = 0
-	elementos.forEach(aluno => acumulador += aluno.notaFinal)
+	elementos.forEach(aluno => acumulador += Number(aluno.notaFinal))
 
 	relatorioSaida.innerHTML = `Média das notas: ${acumulador / elementos.length}`
 }
 
 function calcularIdades(){
 	acumulador = 0
-	elementos.forEach(aluno => acumulador += aluno.idade)
+	elementos.forEach(aluno => acumulador += Number(aluno.idade))
 
 	relatorioSaida.innerHTML = `Média das idades: ${acumulador / elementos.length}`
 }
@@ -168,6 +215,7 @@ relatorioIdades.addEventListener("click", () => calcularIdades())
 relatorioAlfabetico.addEventListener("click", () => listarAlfabetico())
 relatorioPorCurso.addEventListener("click", () => calcularPorCurso())
 
+getArrayFromLocalStorage()
 redesenharTabela()
 
 /*********************
@@ -175,29 +223,35 @@ redesenharTabela()
  *********************/
 
 // Dados para debugging gerados por IA, (único uso de IA nesta tarefa)
+function directAdd(nome, idade, curso, notaFinal){
+	if(!validarElemento(nome, idade, curso, notaFinal)) return
+	localStorage.setItem(nome, `${idade};${curso};${notaFinal}`)
+	elementos.push(new Aluno(nome, idade, curso, notaFinal))
+}
+
 function dnkdados(){
-	elementos.push(new Aluno("Danilo", 21, "py", 7))
-	elementos.push(new Aluno("Allann", 22, "java", 10))
-	elementos.push(new Aluno("Olivia", 34, "py", 7))
-	elementos.push(new Aluno("Liam", 28, "js", 3))
-	elementos.push(new Aluno("Emma", 45, "java", 9))
-	elementos.push(new Aluno("Noah", 19, "py", 1))
-	elementos.push(new Aluno("Ava", 52, "js", 5))
-	elementos.push(new Aluno("Ethan", 31, "java", 0))
-	elementos.push(new Aluno("Sophia", 24, "py", 8))
-	elementos.push(new Aluno("Mason", 41, "js", 2))
-	elementos.push(new Aluno("Isabella", 37, "java", 6))
-	elementos.push(new Aluno("Lucas", 22, "py", 10))
-	elementos.push(new Aluno("Mia", 29, "js", 4))
-	elementos.push(new Aluno("Logan", 58, "java", 7))
-	elementos.push(new Aluno("Charlotte", 26, "py", 3))
-	elementos.push(new Aluno("Elijah", 33, "js", 9))
-	elementos.push(new Aluno("Amelia", 47, "java", 1))
-	elementos.push(new Aluno("James", 20, "py", 5))
-	elementos.push(new Aluno("Harper", 39, "js", 0))
-	elementos.push(new Aluno("Benjamin", 55, "java", 8))
-	elementos.push(new Aluno("Evelyn", 23, "py", 2))
-	elementos.push(new Aluno("Alexander", 30, "js", 6))
+	directAdd("Danilo", 21, "py", 7)
+	directAdd("Allann", 22, "java", 10)
+	directAdd("Olivia", 34, "py", 7)
+	directAdd("Liam", 28, "js", 3)
+	directAdd("Emma", 45, "java", 9)
+	directAdd("Noah", 19, "py", 1)
+	directAdd("Ava", 52, "js", 5)
+	directAdd("Ethan", 31, "java", 0)
+	directAdd("Sophia", 24, "py", 8)
+	directAdd("Mason", 41, "js", 2)
+	directAdd("Isabella", 37, "java", 6)
+	directAdd("Lucas", 22, "py", 10)
+	directAdd("Mia", 29, "js", 4)
+	directAdd("Logan", 58, "java", 7)
+	directAdd("Charlotte", 26, "py", 3)
+	directAdd("Elijah", 33, "js", 9)
+	directAdd("Amelia", 47, "java", 1)
+	directAdd("James", 20, "py", 5)
+	directAdd("Harper", 39, "js", 0)
+	directAdd("Benjamin", 55, "java", 8)
+	directAdd("Evelyn", 23, "py", 2)
+	directAdd("Alexander", 30, "js", 6)
 
 	redesenharTabela()
 }
